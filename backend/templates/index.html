@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stock Alert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(180deg, #f7f1e6 0%, #f3efe7 100%);
+        color: #1f1f1f;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 60px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .logo-box {
+        width: 26px;
+        height: 26px;
+        background: #f58220;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    nav a {
+        margin: 0 14px;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .login {
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .free-trial {
+        background: #f58220;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+        padding: 80px 60px 60px;
+        max-width: 1200px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #fde6c9;
+        color: #f58220;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: 64px;
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+        max-width: 520px;
+        margin-bottom: 32px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 40px;
+    }
+
+    .btn-primary {
+        background: #f58220;
+        color: white;
+        border: none;
+        padding: 14px 26px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #ddd;
+        padding: 14px 26px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* ---------- TRUSTED ---------- */
+    .trusted {
+        margin-top: 40px;
+        color: #9a6b3c;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .icons {
+        margin-top: 16px;
+        display: flex;
+        gap: 26px;
+        font-size: 22px;
+        color: #777;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+        border-top: 1px solid #e0d7c6;
+        padding: 20px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: #8b6a45;
+        margin-top: 100px;
+    }
+
+    footer a {
+        color: #8b6a45;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-box">▭</div>
+        Stock Alert
+    </div>
+
+    <nav>
+        <a href="#">Features</a>
+        <a href="#">Case Studies</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+        <div class="login">Log In</div>
+        <button class="free-trial">Free Trial</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="badge">✨ NOW WITH AI INSIGHTS</div>
+
+    <h1>Stock Alert</h1>
+
+    <p>
+        Smart inventory monitoring for retail stores.
+        Automated, precise, and professional.
+    </p>
+
+    <div class="buttons">
+        <button class="btn-primary" onclick="goToDashboard()">Get Started</button>
+        <button class="btn-outline" onclick="goToDashboard()">Book a Demo</button>
+    </div>
+
+    <div class="trusted">TRUSTED BY LEADING RETAILERS</div>
+    <div class="icons">
+        🏬 🛒 👜 🏠
+    </div>
+</section>
+
+<footer>
+    <div class="logo">
+        <div class="logo-box">▭</div>
+        Stock Alert
+    </div>
+
+    <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Help Center</a>
+        <a href="#">API Docs</a>
+    </div>
+
+    <div>© 2023 Stock Alert. All rights reserved.</div>
+</footer>
+
+<script>
+    function goToDashboard() {
+        window.location.href = "dashboard.html";
+    }
+</script>
+
+</body>
+</html>

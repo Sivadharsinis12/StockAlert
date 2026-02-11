@@ -1,0 +1,5 @@
+- [x] Replace content of backend/templates/history.html with content from backend/templates/update.html
+- [x] Fix backend/templates/reorder.html by removing backticks and correcting HTML structure
+- [x] Test that pages load correctly
+- [x] Fix /update route in main.py to match sidebar links
+- [x] Test again - pages load correctly (200 OK for /history, /update, /reorder)

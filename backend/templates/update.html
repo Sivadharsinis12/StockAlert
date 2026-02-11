@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Stock</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:#faf7f2}
+.sidebar{width:240px;height:100vh;background:#f3eee7;position:fixed;padding:20px}
+.sidebar a{display:block;padding:12px;border-radius:8px;text-decoration:none;color:#333;margin-bottom:8px}
+.sidebar a.active{background:#f28c28;color:#fff}
+.main{margin-left:260px;padding:30px}
+.card{background:#fff;border-radius:14px;padding:25px;box-shadow:0 8px 20px rgba(0,0,0,.05);width:420px}
+input,select{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:1px solid #ccc}
+button{background:#f28c28;color:#fff;border:none;padding:12px;border-radius:8px;width:100%}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <a href="/dashboard">Dashboard</a>
+  <a href="/history">History</a>
+<a class="active" href="/update">Update Stock</a>
+  <a href="/reorder">Reorder Levels</a>
+</div>
+
+<div class="main">
+<h1>Update Stock</h1>
+<div class="card">
+  <select id="product-select" onchange="showCurrentStock()"><option>Select Product</option></select>
+  <input type="number" id="quantity" placeholder="Quantity">
+  <select id="type"><option value="add">Add Stock</option><option value="reduce">Reduce Stock</option></select>
+  <input type="text" id="reason" placeholder="Reason (optional)">
+  <input type="text" id="remarks" placeholder="Remarks (optional)">
+  <button onclick="updateStock()">Update Stock</button>
+</div>
+<div class="current-stock">
+  <label>Current Stock</label>
+  <input type="text" id="currentStock" readonly placeholder="Select a product to see stock">
+</div>
+</div>
+
+<script>
+async function loadProducts() {
+    try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        const select = document.getElementById('product-select');
+        data.forEach(product => {
+            const option = document.createElement('option');
+            option.value = product.id;
+            option.textContent = product.name;
+            select.appendChild(option);
+        });
+    } catch (err) {
+        console.error('Error loading products:', err);
+    }
+}
+
+async function showCurrentStock() {
+    const productId = document.getElementById('product-select').value;
+    if (!productId) {
+        document.getElementById('currentStock').value = '';
+        return;
+    }
+    try {
+        const res = await fetch(`/api/product/${productId}`);
+        const data = await res.json();
+        document.getElementById('currentStock').value = data.current_stock + ' units';
+    } catch (err) {
+        console.error('Error fetching stock:', err);
+        document.getElementById('currentStock').value = 'Error loading stock';
+    }
+}
+
+async function updateStock() {
+    const productId = document.getElementById('product-select').value;
+    const quantity = document.getElementById('quantity').value;
+    const type = document.getElementById('type').value;
+    const reason = document.getElementById('reason').value;
+    const remarks = document.getElementById('remarks').value;
+
+    if (!productId || !quantity) {
+        alert('Please select a product and enter quantity');
+        return;
+    }
+
+    try {
+        const res = await fetch('/api/update-stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ product_id: parseInt(productId), quantity: parseInt(quantity), type, reason, remarks })
+        });
+        const data = await res.json();
+        alert('Stock updated successfully!');
+        showCurrentStock(); // Refresh current stock
+    } catch (err) {
+        console.error('Error updating stock:', err);
+        alert('Error updating stock');
+    }
+}
+
+loadProducts();
+</script><script src="/static/script.js"></script>
+</body>
+</html>

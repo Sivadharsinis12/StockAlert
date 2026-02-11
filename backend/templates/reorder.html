@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Set Reorder Levels</title>
+<style>
+:root{
+  --bg:#fbf8f4;
+  --card:#ffffff;
+  --muted:#9b8b73;
+  --text:#1f1f1f;
+  --border:#eadfce;
+  --accent:#f5b22d;
+  --accent-dark:#e3a11f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,-apple-system,Arial;background:var(--bg);color:var(--text)}
+
+/* Top bar */
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #efe7da;background:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand .spark{color:#f5b22d}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:#333;text-decoration:none;font-weight:500;position:relative;padding-bottom:6px}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#f5b22d;border-radius:2px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#dfe7ef;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* Page */
+.page{max-width:980px;margin:36px auto;padding:0 20px}
+.h1{font-size:34px;margin:0 0 6px 0}
+.sub{color:#a18655;margin-bottom:26px}
+
+/* Card */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:0 10px 24px rgba(0,0,0,.04)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.label{font-size:14px;color:#5f533f;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.input, select{width:100%;padding:14px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font-size:15px}
+.input::placeholder{color:#b9a98c}
+.readonly{background:#f4efe6;color:#6e614b}
+.full{grid-column:1/-1}
+
+/* Checkboxes */
+.checks{display:flex;gap:22px;align-items:center;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:center}
+.chk input{width:18px;height:18px;accent-color:#f5b22d}
+
+/* Actions */
+.actions{display:flex;justify-content:flex-end;gap:18px;margin-top:22px}
+.cancel{background:transparent;border:none;color:#6b5a3c;font-weight:600;cursor:pointer}
+.primary{background:#f5b22d;border:none;color:#1f1f1f;font-weight:700;padding:12px 18px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.primary:hover
+
+/* Tip */
+.tip{margin-top:22px;background:#fff6df;border:1px solid #f0dfb6;border-radius:14px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.tip .bulb{font-size:18px}
+.tip p{margin:0;color:#6b5a3c}
+
+@media (max-width:760px){
+.form-grid{grid-template-columns:1fr}
+} </style>
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="spark">✨</span> Retail Inventory System</div>
+  <div class="nav">
+    <a href="/dashboard">Dashboard</a>
+    <a class="active" href="/reorder">Inventory</a>
+    <a href="/order">Orders</a>
+    <a href="/setting">Settings</a>
+    <div class="avatar">👤</div>
+  </div>
+</div>
+
+<div class="page">
+  <h1 class="h1">Set Reorder Levels</h1>
+  <div class="sub">Define minimum stock thresholds to receive low-stock alerts automatically.</div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="full">
+        <div class="label">Select Product</div>
+        <select id="product-select" onchange="showCurrentStock()">
+          <option>Search product name or SKU...</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="label">Current Stock</div>
+        <input class="input readonly" id="currentStock" value="-- Select product --" readonly />
+      </div>
+
+      <div>
+        <div class="label">Reorder Level</div>
+        <input type="number" class="input" id="reorder-level" placeholder="Enter numerical threshold" />
+      </div>
+
+      <div class="full">
+        <div class="label">Alert Priority</div>
+        <select id="priority">
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="full">
+        <div class="label">Notification Method</div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" checked /> Dashboard Notification</label>
+          <label class="chk"><input type="checkbox" /> Email Alert</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="cancel">Cancel</button>
+      <button class="primary" onclick="saveReorder()">💾 Save Reorder Level</button>
+    </div>
+
+  </div>
+
+  <div class="tip">
+    <div class="bulb">💡</div>
+    <p><strong>Pro Tip:</strong> Setting reorder levels based on historical lead times helps prevent stockouts during peak seasons. High priority alerts are sent immediately to all regional managers.</p>
+  </div>
+</div>
+
+<script>
+async function loadProducts() {
+    const res = await fetch('/api/products');
+    const data = await res.json();
+
+    const select = document.getElementById('product-select');
+    select.innerHTML = '<option value="">Select Product</option>';
+
+    data.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = p.name;
+        select.appendChild(option);
+    });
+}
+
+async function showCurrentStock() {
+    const productId = document.getElementById('product-select').value;
+    if (!productId) {
+        document.getElementById('currentStock').value = '-- Select product --';
+        return;
+    }
+    try {
+        const res = await fetch(`/api/product/${productId}`);
+        const data = await res.json();
+        document.getElementById('currentStock').value = data.current_stock + ' units';
+    } catch (err) {
+        console.error('Error fetching stock:', err);
+        document.getElementById('currentStock').value = 'Error loading stock';
+    }
+}
+
+async function saveReorder() {
+    const productId = document.getElementById('product-select').value;
+    const reorderLevel = document.getElementById('reorder-level').value;
+    const priority = document.getElementById('priority').value;
+
+    if (!productId || !reorderLevel) {
+        alert("Please select product and reorder level");
+        return;
+    }
+
+    try {
+        const res = await fetch('/api/update-stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                product_id: parseInt(productId),
+                type: "add",
+                quantity: 0,
+                reason: "Reorder Level Set",
+                remarks: priority
+            })
+        });
+
+        const data = await res.json();
+        alert("Reorder level saved");
+    } catch (err) {
+        console.error(err);
+        alert("Failed to save reorder level");
+    }
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>

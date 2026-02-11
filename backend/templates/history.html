@@ -1,0 +1,64 @@
+<div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+    <table class="w-full text-left">
+        <thead class="bg-gray-50 text-gray-400 text-xs uppercase font-bold border-b border-gray-100">
+            <tr>
+                <th class="px-8 py-5">Product Name</th>
+                <th class="px-8 py-5">Category</th>
+                <th class="px-8 py-5 text-center">Min. Limit</th>
+                <th class="px-8 py-5 text-center">Current Stock</th>
+                <th class="px-8 py-5 text-center">Status</th>
+                <th class="px-8 py-5 text-right">Details</th>
+            </tr>
+        </thead>
+        <tbody id="inventory-table" class="divide-y divide-gray-50">
+            </tbody>
+    </table>
+    </div>
+
+<script>
+    async function loadHistory() {
+        // Updated data source based on your requirements
+        const historyData = [
+            { name: 'Sushi Rice', category: 'Grains & Pulses', min: 20, current: 22 },
+            { name: 'Coffee', category: 'Beverages', min: 10, current: 113 },
+            { name: 'Black Rice', category: 'Grains & Pulses', min: 30, current: 42 },
+            { name: 'Long Grain Rice', category: 'Grains & Pulses', min: 10, current: 12 },
+            { name: 'Plum', category: 'Fruits & Vegetables', min: 30, current: 37 },
+            { name: 'All-Purpose Flour', category: 'Grains & Pulses', min: 33, current: 78 }
+        ];
+
+        const tableBody = document.getElementById('inventory-table');
+        tableBody.innerHTML = ''; // Clear existing content
+
+        historyData.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-gray-50 transition-colors";
+            
+            tr.innerHTML = `
+                <td class="px-8 py-6 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-300 border border-gray-100">
+                        <i class="fas fa-box text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-900">${item.name}</p>
+                        <p class="text-xs text-gray-400 font-medium uppercase tracking-tight">Stock Item</p>
+                    </div>
+                </td>
+                <td class="px-8 py-6 text-gray-500 font-medium">${item.category}</td>
+                <td class="px-8 py-6 text-center text-gray-500 font-medium">${item.min} units</td>
+                <td class="px-8 py-6 text-center">
+                    <span class="font-bold text-gray-900">${item.current} units</span>
+                </td>
+                <td class="px-8 py-6 text-center">
+                    <span class="status-pill auto">Stable</span>
+                </td>
+                <td class="px-8 py-6 text-right text-gray-400 cursor-pointer">
+                    <i class="fas fa-ellipsis-v"></i>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    window.onload = loadHistory;
+</script>
